@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description"
+    content="ResQx emergency and personal safety dashboard with SOS demo reports, live location tools and AI safety guidance.">
+  <meta name="theme-color" content="#18191f">
+  <title>ResQx — Emergency & Safety Dashboard</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-wrap">
+          <div class="brand">Res<span>Qx</span> <span style="font-size:13px">⌁</span></div>
+          <div class="tagline">Be Safe. Always.</div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="nav">
+        <button class="" data-page="home">⌂ <span class="label">Home</span></button>
+        <button class="" data-page="sos">🆘 <span class="label">Emergency SOS</span></button>
+        <button class="active" data-page="map">📍 <span class="label">Live Map</span></button>
+        <button class="" data-page="assistant">🤖 <span class="label">AI Assistant</span></button>
+        <button class="" data-page="alerts">⚠️ <span class="label">Disaster Alerts</span></button>
+        <button class="" data-page="tips">🛡️ <span class="label">Safety Tips</span></button>
+        <button class="" data-page="reports">📋 <span class="label">My Reports</span></button>
+        <button class="" data-page="about">ⓘ <span class="label">About</span></button>
+        <button class="" data-page="settings">⚙ <span class="label">Settings</span></button>
+      </nav>
+      
+      <div class="sidebar-actions-group">
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn" id="themeToggleMobile" title="Toggle dark/light theme">
+            <span class="action-icon">◐</span>
+            <span class="action-label">Appearance</span>
+            <span class="theme-status-tag" id="themeStatusTag">Dark</span>
+          </button>
+        </div>
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn" id="languageMobile" title="Change Language">
+            <span class="action-icon">🌐</span>
+            <span class="action-label">Language</span>
+            <span class="lang-tag">English ▾</span>
+          </button>
+        </div>
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn signin-btn" id="loginOpenMobile" title="Sign in or view account">
+            <span class="action-icon">👤</span>
+            <span class="action-label" id="sidebarAuthLabel">Sign in</span>
+          </button>
+        </div>
+      </div>
+      <div class="sidebar-bottom">🟢<br><b>Safety first</b><br><small>Prototype demonstration</small></div>
+    </aside>
+    <main>
+      
+      <header class="topbar">
+        <!-- Mobile Logo (visible only < 768px, outside burger) -->
+        <div class="topbar-brand-mobile">
+          <a href="./" class="brand-link">Res<span>Qx</span> <span class="brand-sym">⌁</span></a>
+        </div>
+
+        <!-- Desktop & Tablet Controls (visible >= 768px) -->
+        <div class="topbar-desktop-controls">
+          <div class="topbar-desktop-spacer"></div>
+          <button class="pill" id="language">🌐 English ▾</button>
+          <button class="pill" id="themeToggle" title="Toggle theme">◐</button>
+          <button class="pill" id="loginOpen">↗ Sign in</button>
+        </div>
+
+        <!-- Mobile Actions: Search Icon Button + Burger Button (visible only < 768px) -->
+        <div class="topbar-mobile-actions">
+          <button class="icon-btn search-trigger-btn" id="searchOpenBtn" title="Search help, hospitals or tips" aria-label="Search">
+            <span class="btn-icon">🔍</span>
+          </button>
+          <button class="burger-btn" id="burgerBtn" title="Open navigation menu" aria-label="Toggle menu" aria-expanded="false">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+          </button>
+        </div>
+      </header>
+
+      
+      <section id="map" class="section active">
+        <div class="panel">
+          <h2>📍 Real-Time Live Location</h2>
+          <p class="muted">Share your current position with a map link. Tracking runs only while this page is open and
+            you leave it enabled.</p>
+          <div class="notice">Your browser will ask for location permission. Use HTTPS (or localhost). Your location is
+            not automatically sent to ResQx, emergency services, or another person.</div>
+          <div class="location-actions">
+            <button class="primary" id="startTrackingBtn" onclick="startLiveTracking()">▶ Start live tracking</button>
+            <button class="primary danger" id="stopTrackingBtn" onclick="stopLiveTracking()" disabled>■ Stop
+              tracking</button>
+            <button class="primary" id="shareLocationBtn" onclick="shareLiveLocation()" disabled>↗ Share location
+              link</button>
+          </div>
+          <div class="location-readout">
+            <div class="location-stat"><span class="small">Tracking status</span><b id="trackingStatus"
+                class="amber">Not started</b></div>
+            <div class="location-stat"><span class="small">Last updated</span><b id="locationUpdated">—</b></div>
+            <div class="location-stat"><span class="small">Latitude / longitude</span><b id="liveCoordinates">—</b>
+            </div>
+            <div class="location-stat"><span class="small">Accuracy</span><b id="locationAccuracy">—</b></div>
+          </div>
+          <div id="liveMap" role="region" aria-label="Map showing your current location"></div>
+          <p class="small" id="liveLocationMessage" aria-live="polite">Press Start live tracking and allow location
+            access to see your position.</p>
+          <p class="small">Privacy: press Stop tracking when finished. A shared map link reveals the coordinates to
+            anyone you send it to. Standard browser geolocation does not guarantee background tracking after the tab is
+            closed.</p>
+          <p class="small">Map data and tiles © OpenStreetMap contributors. The map loads tiles only for the area you
+            view and relies on your browser's standard HTTP caching and Referer behavior. The public OSM tile service is
+            best-effort and may limit access; for high-traffic production use, choose a dedicated tile provider or host
+            your own tiles.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search ResQx">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearchInput" class="search-modal-input" placeholder="Search SOS, hospitals, AI assistant, tips, alerts..." autocomplete="off">
+        </div>
+        <button class="search-modal-close" id="searchModalClose" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-modal-hints">
+        <div class="hint-title">Quick Shortcuts:</div>
+        <div class="hint-pills">
+          <button type="button" onclick="quickSearch('sos')">🚨 Emergency SOS</button>
+          <button type="button" onclick="quickSearch('hospitals near me')">📍 Nearby Hospitals</button>
+          <button type="button" onclick="quickSearch('first aid for bleeding')">🤖 First Aid (AI)</button>
+          <button type="button" onclick="quickSearch('flood alerts')">⚠️ Disaster Alerts</button>
+          <button type="button" onclick="quickSearch('safety tips')">🛡️ Safety Tips</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-box">
+      <button class="close-modal" onclick="closeLogin()" aria-label="Close">×</button>
+      <div class="brand" style="padding:0;margin-bottom:20px">Res<span style="color:var(--red)">Qx</span></div>
+      <h2 id="loginTitle">Welcome to ResQx</h2>
+      <p>Sign in to your safety workspace.</p>
+      <button class="login-provider" onclick="authNotice('Gmail')"><span style="color:#ea4335">✉</span> Continue with Gmail</button>
+      <button class="login-provider" onclick="authNotice('Apple ID')"><span>●</span> Continue with Apple</button>
+      <div style="display:flex;align-items:center;gap:12px;color:#888;font-size:11px;margin:13px 0"><span
+          style="height:1px;background:#555;flex:1"></span>OR PHONE NUMBER<span
+          style="height:1px;background:#555;flex:1"></span></div>
+      <input id="loginPhone" type="tel" placeholder="+91 Phone number" autocomplete="tel">
+      <button class="primary" style="width:100%" onclick="authNotice('Phone number')">Continue with phone</button>
+      <p class="small" style="margin-top:15px">These are sign-in interface placeholders. Real Google, Apple and phone
+        authentication requires Firebase Authentication or another identity provider, plus verified domain and provider
+        configuration.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  
+  <script src="js/app.js"></script>
+</body>
+
+</html>

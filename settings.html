@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description"
+    content="ResQx emergency and personal safety dashboard with SOS demo reports, live location tools and AI safety guidance.">
+  <meta name="theme-color" content="#18191f">
+  <title>ResQx — Emergency & Safety Dashboard</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="appSidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand-wrap">
+          <div class="brand">Res<span>Qx</span> <span style="font-size:13px">⌁</span></div>
+          <div class="tagline">Be Safe. Always.</div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close menu">✕</button>
+      </div>
+      <nav class="nav">
+        <button class="" data-page="home">⌂ <span class="label">Home</span></button>
+        <button class="" data-page="sos">🆘 <span class="label">Emergency SOS</span></button>
+        <button class="" data-page="map">📍 <span class="label">Live Map</span></button>
+        <button class="" data-page="assistant">🤖 <span class="label">AI Assistant</span></button>
+        <button class="" data-page="alerts">⚠️ <span class="label">Disaster Alerts</span></button>
+        <button class="" data-page="tips">🛡️ <span class="label">Safety Tips</span></button>
+        <button class="" data-page="reports">📋 <span class="label">My Reports</span></button>
+        <button class="" data-page="about">ⓘ <span class="label">About</span></button>
+        <button class="active" data-page="settings">⚙ <span class="label">Settings</span></button>
+      </nav>
+      
+      <div class="sidebar-actions-group">
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn" id="themeToggleMobile" title="Toggle dark/light theme">
+            <span class="action-icon">◐</span>
+            <span class="action-label">Appearance</span>
+            <span class="theme-status-tag" id="themeStatusTag">Dark</span>
+          </button>
+        </div>
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn" id="languageMobile" title="Change Language">
+            <span class="action-icon">🌐</span>
+            <span class="action-label">Language</span>
+            <span class="lang-tag">English ▾</span>
+          </button>
+        </div>
+        <div class="sidebar-action-item">
+          <button class="sidebar-pill-btn signin-btn" id="loginOpenMobile" title="Sign in or view account">
+            <span class="action-icon">👤</span>
+            <span class="action-label" id="sidebarAuthLabel">Sign in</span>
+          </button>
+        </div>
+      </div>
+      <div class="sidebar-bottom">🟢<br><b>Safety first</b><br><small>Prototype demonstration</small></div>
+    </aside>
+    <main>
+      
+      <header class="topbar">
+        <!-- Mobile Logo (visible only < 768px, outside burger) -->
+        <div class="topbar-brand-mobile">
+          <a href="./" class="brand-link">Res<span>Qx</span> <span class="brand-sym">⌁</span></a>
+        </div>
+
+        <!-- Desktop & Tablet Controls (visible >= 768px) -->
+        <div class="topbar-desktop-controls">
+          <div class="topbar-desktop-spacer"></div>
+          <button class="pill" id="language">🌐 English ▾</button>
+          <button class="pill" id="themeToggle" title="Toggle theme">◐</button>
+          <button class="pill" id="loginOpen">↗ Sign in</button>
+        </div>
+
+        <!-- Mobile Actions: Search Icon Button + Burger Button (visible only < 768px) -->
+        <div class="topbar-mobile-actions">
+          <button class="icon-btn search-trigger-btn" id="searchOpenBtn" title="Search help, hospitals or tips" aria-label="Search">
+            <span class="btn-icon">🔍</span>
+          </button>
+          <button class="burger-btn" id="burgerBtn" title="Open navigation menu" aria-label="Toggle menu" aria-expanded="false">
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+            <span class="burger-bar"></span>
+          </button>
+        </div>
+      </header>
+
+      
+      <section id="settings" class="section">
+        <div class="panel">
+          <div class="small" style="letter-spacing:.12em;text-transform:uppercase">Workspace preferences</div>
+          <h2 style="margin:5px 0">Settings</h2>
+          <p class="muted" style="margin:0">Manage your ResQx experience, privacy and accessibility.</p>
+        </div>
+        <div class="settings-layout">
+          <div class="settings-menu" id="settingsMenu">
+            <button class="active" data-setting="account">◉ Account</button><button data-setting="privacy">◈
+              Privacy</button>
+            <button data-setting="lists">☷ Lists</button><button data-setting="chats">▤ Chats</button>
+            <button data-setting="appearance">◐ Appearance</button><button data-setting="events">◇ Events</button>
+            <button data-setting="notifications">♧ Notifications</button><button data-setting="storage">▣ Storage and
+              data</button>
+            <button data-setting="accessibility">◎ Accessibility</button><button data-setting="language">文 App
+              Language</button>
+            <button data-setting="help">ⓘ Help and Feedback</button><button data-setting="updates">↻ App
+              updates</button>
+          </div>
+          <div class="settings-content">
+            <div class="settings-group active" id="setting-account">
+              <div class="panel">
+                <h3>Account</h3>
+                <div class="settings-row">
+                  <div><strong>Profile</strong><small>Sign in to sync your profile across devices.</small></div><button
+                    class="primary" onclick="openLogin()">Sign in / Create account</button>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Connected account</strong><small id="accountState">Not signed in · local demo
+                      mode</small></div><span class="vbadge">Guest</span>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Phone number</strong><small>Add a number after secure authentication is
+                      configured.</small></div><span class="muted">Not connected</span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-privacy">
+              <div class="panel">
+                <h3>Privacy</h3>
+                <div class="settings-row">
+                  <div><strong>Location permission</strong><small>Location is requested only when you start tracking or
+                      attach it to an SOS.</small></div><span class="green">On demand</span>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Share diagnostics</strong><small>Allow anonymous diagnostics (demo preference).</small>
+                  </div><input class="toggle" type="checkbox" data-pref="diagnostics">
+                </div>
+                <div class="settings-row">
+                  <div><strong>Clear local reports</strong><small>Delete demo SOS reports held in this page
+                      session.</small></div><button class="pill"
+                    onclick="reports=[];renderReports();toast('Local reports cleared')">Clear reports</button>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-lists">
+              <div class="panel">
+                <h3>Lists</h3>
+                <div class="settings-row">
+                  <div><strong>Emergency contacts</strong><small>Keep trusted contacts ready for quick access.</small>
+                  </div><button class="pill" onclick="toast('Contacts manager is not connected yet')">Manage</button>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Saved safety resources</strong><small>Save useful safety information for quick
+                      reference.</small></div><span class="muted">0 saved</span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-chats">
+              <div class="panel">
+                <h3>Chats</h3>
+                <div class="settings-row">
+                  <div><strong>Save chat history</strong><small>Keep chat history in this page session.</small></div>
+                  <input class="toggle" type="checkbox" data-pref="chatHistory" checked>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Clear current chat</strong><small>Remove the conversation displayed in AI
+                      Assistant.</small></div><button class="pill"
+                    onclick="go('assistant');resetChat();toast('Chat cleared')">Clear chat</button>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-appearance">
+              <div class="panel">
+                <h3>Appearance</h3>
+                <div class="settings-row">
+                  <div><strong>Theme</strong><small>Choose your preferred interface appearance.</small></div><select
+                    id="themeSelect">
+                    <option value="dark">Shadow black · Dark</option>
+                    <option value="light">Light</option>
+                  </select>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Accent colour</strong><small>ResQx signature red.</small></div><span
+                    style="background:#ed3347;width:24px;height:24px;border-radius:50%"></span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-events">
+              <div class="panel">
+                <h3>Events</h3>
+                <div class="settings-row">
+                  <div><strong>Emergency event reminders</strong><small>Reminders for saved preparedness events (when
+                      connected).</small></div><input class="toggle" type="checkbox" data-pref="eventReminders">
+                </div>
+                <p class="small">Calendar synchronization is not connected in this prototype.</p>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-notifications">
+              <div class="panel">
+                <h3>Notifications</h3>
+                <div class="settings-row">
+                  <div><strong>Safety notifications</strong><small>Show in-app safety notices.</small></div><input
+                    class="toggle" type="checkbox" data-pref="safetyNotifications" checked>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Sound</strong><small>Interface notification sounds (future integration).</small></div>
+                  <input class="toggle" type="checkbox" data-pref="sound">
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-storage">
+              <div class="panel">
+                <h3>Storage and data</h3>
+                <div class="settings-row">
+                  <div><strong>Chat transcript</strong><small>Export your current AI conversation.</small></div><button
+                    class="pill" onclick="$('exportChatBtn').click()">Export chat</button>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Temporary data</strong><small>Reports and chat are held in this browser session.</small>
+                  </div><span class="muted">Session only</span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-accessibility">
+              <div class="panel">
+                <h3>Accessibility</h3>
+                <div class="settings-row">
+                  <div><strong>Reduce motion</strong><small>Reduce decorative movement and transitions.</small></div>
+                  <input class="toggle" type="checkbox" data-pref="reduceMotion">
+                </div>
+                <div class="settings-row">
+                  <div><strong>High contrast</strong><small>Increase interface contrast.</small></div><input
+                    class="toggle" type="checkbox" data-pref="highContrast">
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-language">
+              <div class="panel">
+                <h3>App Language</h3>
+                <div class="settings-row">
+                  <div><strong>Display language</strong><small>Some interface labels may remain in English.</small>
+                  </div><select id="appLanguage">
+                    <option>English</option>
+                    <option>हिन्दी</option>
+                    <option>मराठी</option>
+                    <option>বাংলা</option>
+                    <option>தமிழ்</option>
+                    <option>తెలుగు</option>
+                    <option>ગુજરાતી</option>
+                    <option>ಕನ್ನಡ</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-help">
+              <div class="panel">
+                <h3>Help and Feedback</h3>
+                <div class="settings-row">
+                  <div><strong>Need immediate help?</strong><small>For emergencies in India, call 112.</small></div><a
+                    class="primary" href="tel:112" style="text-decoration:none">Call 112</a>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Send feedback</strong><small>Share suggestions about the ResQx prototype.</small></div><a
+                    class="pill" href="mailto:feedback@resqx.example?subject=ResQx%20Feedback">Email feedback</a>
+                </div>
+              </div>
+            </div>
+            <div class="settings-group" id="setting-updates">
+              <div class="panel">
+                <h3>App updates</h3>
+                <div class="settings-row">
+                  <div><strong>ResQx version</strong><small>Prototype v0.2 · Redesign edition</small></div><span
+                    class="vbadge">Current build</span>
+                </div>
+                <p class="small">Automatic update service is not connected in this standalone prototype.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Global Search Modal -->
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search ResQx">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearchInput" class="search-modal-input" placeholder="Search SOS, hospitals, AI assistant, tips, alerts..." autocomplete="off">
+        </div>
+        <button class="search-modal-close" id="searchModalClose" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-modal-hints">
+        <div class="hint-title">Quick Shortcuts:</div>
+        <div class="hint-pills">
+          <button type="button" onclick="quickSearch('sos')">🚨 Emergency SOS</button>
+          <button type="button" onclick="quickSearch('hospitals near me')">📍 Nearby Hospitals</button>
+          <button type="button" onclick="quickSearch('first aid for bleeding')">🤖 First Aid (AI)</button>
+          <button type="button" onclick="quickSearch('flood alerts')">⚠️ Disaster Alerts</button>
+          <button type="button" onclick="quickSearch('safety tips')">🛡️ Safety Tips</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-box">
+      <button class="close-modal" onclick="closeLogin()" aria-label="Close">×</button>
+      <div class="brand" style="padding:0;margin-bottom:20px">Res<span style="color:var(--red)">Qx</span></div>
+      <h2 id="loginTitle">Welcome to ResQx</h2>
+      <p>Sign in to your safety workspace.</p>
+      <button class="login-provider" onclick="authNotice('Gmail')"><span style="color:#ea4335">✉</span> Continue with Gmail</button>
+      <button class="login-provider" onclick="authNotice('Apple ID')"><span>●</span> Continue with Apple</button>
+      <div style="display:flex;align-items:center;gap:12px;color:#888;font-size:11px;margin:13px 0"><span
+          style="height:1px;background:#555;flex:1"></span>OR PHONE NUMBER<span
+          style="height:1px;background:#555;flex:1"></span></div>
+      <input id="loginPhone" type="tel" placeholder="+91 Phone number" autocomplete="tel">
+      <button class="primary" style="width:100%" onclick="authNotice('Phone number')">Continue with phone</button>
+      <p class="small" style="margin-top:15px">These are sign-in interface placeholders. Real Google, Apple and phone
+        authentication requires Firebase Authentication or another identity provider, plus verified domain and provider
+        configuration.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  
+  <script src="js/app.js"></script>
+</body>
+
+</html>
